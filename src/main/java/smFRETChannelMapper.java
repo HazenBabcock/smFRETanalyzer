@@ -417,16 +417,21 @@ public class smFRETChannelMapper implements Command {
     }
 
     /**
-     * Copied from MultiStackReg_.java.
-     * https://github.com/miura/MultiStackRegistration
+     * Write an image where TurboReg can read it, and return the path to give its -file option.
+     *
+     * Each image gets a directory of its own, which keeps the name unique without having to put
+     * anything random in it. Java deletes in the reverse of the order things were registered, so
+     * the directory is registered first and is empty by the time its turn comes.
      */
-    private String saveTempImageFile(ImagePlus sourceImg) throws java.io.IOException {
-        java.nio.file.Path directory = Files.createTempDirectory("smfret-");
-        directory.toFile().deleteOnExit();
-        String sourcePathAndFileName = directory.resolve(sourceImg.getTitle() + ".tif").toString();
-        new FileSaver(sourceImg).saveAsTiff(sourcePathAndFileName);
-        new File(sourcePathAndFileName).deleteOnExit();
-        return sourcePathAndFileName;
+    private static String writeForTurboReg(ImagePlus image) throws java.io.IOException {
+        File directory = Files.createTempDirectory("smfret-").toFile();
+        directory.deleteOnExit();
+
+        File imageFile = new File(directory, image.getTitle() + ".tif");
+        imageFile.deleteOnExit();
+
+        new FileSaver(image).saveAsTiff(imageFile.getPath());
+        return imageFile.getPath();
     }
 
     /**
@@ -541,14 +546,14 @@ public class smFRETChannelMapper implements Command {
             //
             // I spent a lot of time trying to figure out how to do this in memory in a way that was compatible
             // with TurboReg_ and finally gave up. It refused to use any ImagePlus objects whose titles
-            // where changed, why IDK, so save images to temporary files following MultiStackReg_.
+            // where changed, why IDK, so save images to temporary files.
             //
             java.util.List<ImagePlus> images = splitImagePlus(averageImage, false);
 
             // Target image.
             ImagePlus averageImageTarget = images.get(0);
             averageImageTarget.setTitle("average_image_target");
-            String averageImageTargetFilename = saveTempImageFile(averageImageTarget);
+            String averageImageTargetFilename = writeForTurboReg(averageImageTarget);
             log.info("target image " + averageImageTargetFilename);
 
             FileSaver targetImageFileSaver = new FileSaver(averageImageTarget);
@@ -559,7 +564,7 @@ public class smFRETChannelMapper implements Command {
             // Source image.
             ImagePlus averageImageSource = images.get(1);
             averageImageSource.setTitle("average_image_source");
-            String averageImageSourceFilename = saveTempImageFile(averageImageSource);
+            String averageImageSourceFilename = writeForTurboReg(averageImageSource);
             log.info("source image " + averageImageSourceFilename);
 
             FileSaver sourceImageFileSaver = new FileSaver(averageImageSource);

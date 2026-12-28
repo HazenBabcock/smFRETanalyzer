@@ -101,7 +101,7 @@ The build resolves ImageJ/SciJava core artifacts from Maven Central plus the `sc
 
 **Runtime dependency not in `pom.xml`:** the channel mapper requires the [TurboReg](https://imagej.net/plugins/turboreg) plugin (v2.0.1) to be present in the target Fiji/ImageJ installation's plugin path — it's invoked via reflection at runtime, not linked at compile time.
 
-To use the plugin, install the built jar into a Fiji/ImageJ `plugins/` directory alongside TurboReg; the six commands then appear under `Plugins > smFRET`.
+To use the plugin, install the built jar into a Fiji/ImageJ `plugins/` directory alongside TurboReg; the seven commands then appear under `Plugins > smFRET`.
 
 ## Release
 

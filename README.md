@@ -292,6 +292,15 @@ All three analysis plugins require **8, 16 or 32 bit grayscale** images and refu
 
 Nothing else needs installing. The other libraries the plugin uses — jackson, guava, jhdf5 and commons-math3 — already ship with Fiji.
 
+## Citing TurboReg ##
+
+TurboReg's [conditions of use](https://bigwww.epfl.ch/thevenaz/turboreg/) require a citation or acknowledgment whenever you present or publish results based on it. The channel mapping is fitted with TurboReg and every later stage uses that mapping, so this applies to anything measured with this plugin:
+
+> P. Thévenaz, U.E. Ruttimann, M. Unser, "A Pyramid Approach to Subpixel Registration Based on Intensity," *IEEE Transactions on Image Processing*, vol. 7, no. 1, pp. 27–41, January 1998. [doi:10.1109/83.650848](https://doi.org/10.1109/83.650848)
+
+## Third-party code ##
+
+The function that draws the spot markers is adapted from Nico Stuurman's [spotIntensityAnalysis](https://github.com/nicost/spotIntensityAnalysis) and remains under its BSD 2-Clause license. The notice is in [THIRD-PARTY-NOTICES.txt](src/main/resources/META-INF/THIRD-PARTY-NOTICES.txt), and in the jar under `META-INF`.
 
 ## Download ##
 
@@ -299,6 +308,6 @@ Get the latest jar from [the releases page](https://github.com/TJHaLab/smFRETana
 
 1. Download `smFRETAnalyzer-<version>.jar`.
 2. Copy it into your Fiji installation's `plugins` folder — `Fiji.app/plugins` on Linux and Windows, `Fiji.app/plugins` inside the application bundle on macOS. If you are upgrading, **delete the old jar first**: two copies both register the same commands.
-3. Restart Fiji. The six commands appear under `Plugins > smFRET`.
+3. Restart Fiji. The seven commands appear under `Plugins > smFRET`.
 
 Every release also carries `hel1.tif`, a real 30 frame movie to try the pipeline on. [examples/README.md](examples/README.md) says what it is and what order to run things in.
