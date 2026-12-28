@@ -1111,8 +1111,19 @@ public class smFRETSpotFinder implements Command, Interactive, org.scijava.Initi
         return spotsArr;
     }
 
+    // One look for a spot marker wherever one gets drawn, here or in smFRETTraceVisualizer:
+    // green for a spot, yellow for the one that is currently selected, and the stroke width
+    // deliberately left alone. Setting it makes ImageJ scale the line with the magnification, so
+    // an overlay that sets it looks heavier than one that does not as soon as anybody zooms in.
+    public static final Color spotColor = Color.GREEN;
+    public static final Color selectedSpotColor = Color.YELLOW;
+
     /**
-     * Copied from spotIntensityAnalysis plugin.
+     * Adapted from Utils.GetSpotOverlay in the spotIntensityAnalysis plugin.
+     * https://github.com/nicost/spotIntensityAnalysis
+     *
+     * The notice below is that file's own and covers this method only. The license text it refers
+     * to is in src/main/resources/META-INF/THIRD-PARTY-NOTICES.txt, which also goes into the jar.
      *
      *  // AUTHOR:       Nico Stuurman
      *  //
@@ -1129,13 +1140,6 @@ public class smFRETSpotFinder implements Command, Interactive, org.scijava.Initi
      *  //               CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
      *  //               INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES.
      */
-    // One look for a spot marker wherever one gets drawn, here or in smFRETTraceVisualizer:
-    // green for a spot, yellow for the one that is currently selected, and the stroke width
-    // deliberately left alone. Setting it makes ImageJ scale the line with the magnification, so
-    // an overlay that sets it looks heavier than one that does not as soon as anybody zooms in.
-    public static final Color spotColor = Color.GREEN;
-    public static final Color selectedSpotColor = Color.YELLOW;
-
     public static Overlay getSpotOverlay (double[][] spots, int radius, Color symbolColor) {
         Overlay ov = new Overlay();
         double diameter = 2.0 * (double)radius;
