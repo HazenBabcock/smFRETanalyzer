@@ -308,6 +308,6 @@ Get the latest jar from [the releases page](https://github.com/TJHaLab/smFRETana
 
 1. Download `smFRETAnalyzer-<version>.jar`.
 2. Copy it into your Fiji installation's `plugins` folder — `Fiji.app/plugins` on Linux and Windows, `Fiji.app/plugins` inside the application bundle on macOS. If you are upgrading, **delete the old jar first**: two copies both register the same commands.
-3. Restart Fiji. The six commands appear under `Plugins > smFRET`.
+3. Restart Fiji. The seven commands appear under `Plugins > smFRET`.
 
 Every release also carries `hel1.tif`, a real 30 frame movie to try the pipeline on. [examples/README.md](examples/README.md) says what it is and what order to run things in.
